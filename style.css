@@ -1,0 +1,65 @@
+:root {
+  --bg: #1d1a2f;
+  --panel: #28243f;
+  --text: #f1eefc;
+  --muted: #a9a3c4;
+  --accent: #ffb627;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  height: 100dvh;
+  display: grid;
+  grid-template: "side main" 1fr "player player" auto / 220px 1fr;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+button, input { font: inherit; color: inherit; accent-color: var(--accent); }
+button { background: none; border: 0; cursor: pointer; padding: 8px 12px; border-radius: 6px; }
+button:hover { background: #ffffff14; }
+:focus-visible { outline: 2px solid var(--accent); }
+
+.sidebar { grid-area: side; background: var(--panel); padding: 20px 12px; }
+.sidebar h1 { color: var(--accent); margin: 0 12px 20px; }
+.sidebar button { display: block; width: 100%; text-align: left; }
+.sidebar button.active { color: var(--accent); }
+
+main { grid-area: main; overflow-y: auto; padding: 24px; }
+#search { width: min(320px, 100%); background: var(--panel); border: 0; border-radius: 20px; padding: 10px 16px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 24px 0; }
+.card { aspect-ratio: 1; display: flex; align-items: flex-end; font-weight: 700; text-align: left; color: #1d1a2f; transition: transform .2s; }
+.card:hover { transform: translateY(-4px); }
+
+ol { list-style: none; margin-top: 8px; }
+li button { width: 100%; display: flex; justify-content: space-between; }
+li button.playing { color: var(--accent); }
+
+.player { grid-area: player; display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 16px; padding: 12px 20px; background: #13111f; }
+.now span { display: block; color: var(--muted); font-size: .85rem; }
+.controls { text-align: center; }
+.progress { display: flex; gap: 8px; align-items: center; }
+.progress input { flex: 1; }
+.volume { justify-self: end; }
+.volume input { width: 100px; }
+
+@media (max-width: 900px) {
+  body { grid-template-columns: 160px 1fr; }
+  .player { grid-template-columns: 1fr 2fr; }
+  .volume { display: none; }
+}
+
+@media (max-width: 600px) {
+  body { grid-template: "side" auto "main" 1fr "player" auto / 100%; }
+  .sidebar { display: flex; overflow-x: auto; padding: 8px; }
+  .sidebar h1 { display: none; }
+  .sidebar button { white-space: nowrap; }
+  .player { grid-template-columns: 1fr; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
