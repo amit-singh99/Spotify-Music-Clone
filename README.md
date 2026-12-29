@@ -1,4 +1,4 @@
-# Dhun
+# Spotify
 
 A Spotify-inspired music player built with plain HTML, CSS and JavaScript.
 
